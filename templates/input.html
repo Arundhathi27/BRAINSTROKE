@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Stroke Prediction</title>
+	<title>Upload - Brain Stroke Prediction System</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <!--===============================================================================================-->	
@@ -28,75 +28,103 @@
 	<link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}">
 <!--===============================================================================================-->
 </head>
-<body style="background-color: #666666;">
+<body>
 	
 	<div class="limiter">
 		<div class="container-login100">
-			<div class="wrap-login100">
-				<form action='output' method="POST" enctype="multipart/form-data" class="login100-form validate-form">
+			<div class="wrap-login100 centered-login">
+				<form action="{% url 'output' %}" method="POST" enctype="multipart/form-data" class="login100-form validate-form">
 				{% csrf_token %}
-					<span class="login100-form-title p-b-43">
-						<p><font size="5" color="#00ff00">Upload the image </font></p>
-					</span>
-					
-					
-					<div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
-						<input class="input100" type="file" name="file">
-						<span class="focus-input100"></span>
-						<span class="label-input100">Image</span>
+					<div class="login-header">
+						<div class="project-branding">
+							<div class="brain-logo">
+								<svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M50 10C30 10 15 25 15 45C15 55 20 64 28 70C25 75 25 82 30 85C35 88 42 85 45 80C48 82 52 82 55 80C58 85 65 88 70 85C75 82 75 75 72 70C80 64 85 55 85 45C85 25 70 10 50 10Z" fill="#667eea"/>
+									<path d="M35 35C35 32 37 30 40 30C43 30 45 32 45 35C45 38 43 40 40 40C37 40 35 38 35 35Z" fill="white"/>
+									<path d="M55 35C55 32 57 30 60 30C63 30 65 32 65 35C65 38 63 40 60 40C57 40 55 38 55 35Z" fill="white"/>
+									<path d="M42 50C42 48 44 46 47 46C50 46 52 48 52 50C52 52 50 54 47 54C44 54 42 52 42 50Z" fill="white"/>
+									<path d="M48 60C48 58 50 56 53 56C56 56 58 58 58 60C58 62 56 64 53 64C50 64 48 62 48 60Z" fill="white"/>
+									<circle cx="25" cy="50" r="3" fill="#764ba2"/>
+									<circle cx="75" cy="50" r="3" fill="#764ba2"/>
+									<circle cx="35" cy="65" r="2" fill="#764ba2"/>
+									<circle cx="65" cy="65" r="2" fill="#764ba2"/>
+								</svg>
+							</div>
+							<h1 class="login100-form-title">
+								Upload Medical Image
+							</h1>
+						</div>
+						<p class="login-subtitle">Select an image and algorithm for brain stroke prediction</p>
+						{% if request.session.user_name %}
+						<div class="user-welcome">
+							<i class="fa fa-user-circle" aria-hidden="true"></i>
+							Welcome, {{ request.session.user_name }}!
+							<a href="{% url 'home' %}" class="logout-link">Logout</a>
+						</div>
+						{% endif %}
+						{% if error %}
+						<div class="error-message">
+							<i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+							{{ error }}
+						</div>
+						{% endif %}
 					</div>
 					
-					
-					<div class="wrap-input100 validate-input" data-validate="Password is required">
-						<select class="input100" name="algo">
-						<option value='cnn'>CNN</option>
-						<option value='vgg16'>VGG16</option>
-						</select>
-						
-					</div>
-
-					<div class="flex-sb-m w-full p-t-3 p-b-32">
-						<div class="contact100-form-checkbox">
-							
-							
-								
+					<div class="upload-section">
+						<div class="form-group">
+							<label for="file" style="display: block; margin-bottom: 8px; font-family: Poppins-Medium; font-size: 14px; color: #667eea;">
+								Select Medical Image
 							</label>
+							<input type="file" name="file" id="file" accept="image/*" required style="
+								width: 100%;
+								height: 50px;
+								padding: 12px 16px;
+								border: 2px solid #667eea;
+								border-radius: 12px;
+								background: white;
+								color: #333;
+								font-family: Poppins-Regular;
+								font-size: 14px;
+								cursor: pointer;
+								outline: none;
+							">
+							<div class="input-help" style="margin-top: 8px; font-family: Poppins-Regular; font-size: 12px; color: #a0aec0; display: flex; align-items: center; gap: 6px;">
+								<i class="fa fa-info-circle" aria-hidden="true"></i>
+								Supported formats: JPG, PNG, GIF (Max size: 10MB)
+							</div>
 						</div>
-
-						<div>
-							<a href="#" class="txt1">
-								
-							</a>
+						
+						<div class="form-group">
+							<label for="algo" style="display: block; margin-bottom: 8px; font-family: Poppins-Medium; font-size: 14px; color: #667eea;">
+								Prediction Algorithm
+							</label>
+							<select name="algo" id="algo" required style="
+								width: 100%;
+								height: 50px;
+								padding: 12px 16px;
+								border: 2px solid #667eea;
+								border-radius: 12px;
+								background: white;
+								color: #333;
+								font-family: Poppins-Regular;
+								font-size: 14px;
+								cursor: pointer;
+								outline: none;
+							">
+								<option value="" style="color: #999;">Choose Algorithm</option>
+								<option value="cnn" style="color: #333;">CNN (Convolutional Neural Network)</option>
+								<option value="vgg16" style="color: #333;">VGG16 (Transfer Learning)</option>
+							</select>
 						</div>
 					</div>
-			
 
-					<div class="container-login100-form-btn">
-						<button class="login100-form-btn">
-							Predict
+					<div class="form-submit">
+						<button type="submit" class="login100-form-btn">
+							<span class="btn-text">Analyze Image</span>
+							<i class="fa fa-search btn-icon" aria-hidden="true"></i>
 						</button>
 					</div>
-					
-					<div class="text-center p-t-46 p-b-20">
-						<span class="txt2">
-							
-						</span>
-					</div>
-					<!--
-					<div class="login100-form-social flex-c-m">
-						<a href="#" class="login100-form-social-item flex-c-m bg1 m-r-5">
-							<i class="fa fa-facebook-f" aria-hidden="true"></i>
-						</a>
-
-						<a href="#" class="login100-form-social-item flex-c-m bg2 m-r-5">
-							<i class="fa fa-twitter" aria-hidden="true"></i>
-						</a>
-					</div>
-					-->
 				</form>
-
-				<div class="login100-more" style="background-image: url({% static 'images/02.jpg' %});">
-				</div>
 			</div>
 		</div>
 	</div>
@@ -121,6 +149,63 @@
 	<script src="{% static 'vendor/countdowntime/countdowntime.js' %}"></script>
 <!--===============================================================================================-->
 	<script src="{% static 'js/main.js' %}"></script>
+	
+	<script>
+		// Simple dropdown handler
+		document.addEventListener('DOMContentLoaded', function() {
+			const algoSelect = document.getElementById('algo');
+			if (algoSelect) {
+				algoSelect.addEventListener('change', function() {
+					if (this.value === '') {
+						this.style.color = '#999';
+					} else {
+						this.style.color = '#333';
+					}
+				});
+				
+				// Initial state
+				if (algoSelect.value === '') {
+					algoSelect.style.color = '#999';
+				} else {
+					algoSelect.style.color = '#333';
+				}
+			}
+		});
+	</script>
+	
+	<style>
+		/* File input button styling */
+		#file::-webkit-file-upload-button {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			padding: 8px 16px;
+			border-radius: 8px;
+			font-family: Poppins-Medium;
+			font-size: 12px;
+			cursor: pointer;
+			margin-right: 12px;
+			transition: all 0.3s ease;
+		}
+		
+		#file::-webkit-file-upload-button:hover {
+			background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+			transform: translateY(-1px);
+		}
+		
+		#file::file-selector-button {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			padding: 8px 16px;
+			border-radius: 8px;
+			font-family: Poppins-Medium;
+			font-size: 12px;
+			cursor: pointer;
+			margin-right: 12px;
+			transition: all 0.3s ease;
+		}
+	</style>
 
 </body>
 </html>

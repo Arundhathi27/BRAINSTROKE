@@ -1,4 +1,3 @@
-
 (function ($) {
     "use strict";
 
@@ -14,6 +13,27 @@
                 $(this).removeClass('has-val');
             }
         })    
+    })
+
+    /*==================================================================
+    [ Handle Select Dropdown ]*/
+    $('select.input100').each(function(){
+        $(this).on('change', function(){
+            if($(this).val() != "") {
+                $(this).addClass('has-val');
+                $(this).css('color', '#333');
+            }
+            else {
+                $(this).removeClass('has-val');
+                $(this).css('color', '#999');
+            }
+        });
+        
+        // Initialize on page load
+        if($(this).val() != "") {
+            $(this).addClass('has-val');
+            $(this).css('color', '#333');
+        }
     })
   
   

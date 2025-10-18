@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Stroke Prediction</title>
+	<title>Stroke Prediction Results</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <!--===============================================================================================-->	
@@ -28,80 +28,56 @@
 	<link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}">
 <!--===============================================================================================-->
 </head>
-<body style="background-color: #666666;">
+<body>
 	
 	<div class="limiter">
 		<div class="container-login100">
-			<div class="wrap-login100">
-				<form action='input' class="login100-form validate-form">
-				    <span class="login100-form-title p-b-43">
-						 <p><font size="7" color="#00ff00">Stroke Prediction</font></p>
-					</span>
-
-					<span class="login100-form-title p-b-43">
-						{{out}}
-					</span>
-					
-					<!--
-					<div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
-						<input class="input100" type="text" name="email">
-						<span class="focus-input100"></span>
-						<span class="label-input100">Email</span>
-					</div>
-					-->
-					<!--
-					<div class="wrap-input100 validate-input" data-validate="Password is required">
-						<input class="input100" type="password" name="pass">
-						<span class="focus-input100"></span>
-						<span class="label-input100">Password</span>
-					</div>
-					-->
-					<div class="flex-sb-m w-full p-t-3 p-b-32">
-						<div class="contact100-form-checkbox">
-							
-							
-								
-							</label>
+			<div class="wrap-login100 centered-login">
+				<div class="login100-form">
+					<div class="login-header">
+						<div class="project-branding">
+							<i class="fa fa-check-circle project-icon" aria-hidden="true" style="color: #28a745;"></i>
+							<h1 class="login100-form-title">
+								Prediction Results
+							</h1>
 						</div>
-						
+						<p class="login-subtitle">AI-powered stroke detection analysis</p>
+					</div>
 					
-						<div>
-							<a href="#" class="txt1">
-								
-							</a>
+					<div class="result-section">
+						<div class="result-card">
+							<div class="result-header">
+								<h2 class="result-title">Diagnosis</h2>
+							</div>
+							<div class="result-content">
+								<div class="prediction-result">
+									<span class="result-label">Prediction:</span>
+									<span class="result-value {% if prediction == 'Normal' %}normal{% else %}hemorrhagic{% endif %}">
+										{{ prediction|default:"Unknown" }}
+									</span>
+								</div>
+								<div class="confidence-result">
+									<span class="result-label">Confidence:</span>
+									<span class="result-value">{{ confidence|default:"N/A" }}</span>
+								</div>
+								<div class="algorithm-result">
+									<span class="result-label">Algorithm:</span>
+									<span class="result-value">{{ algorithm|default:"N/A" }}</span>
+								</div>
+							</div>
 						</div>
 					</div>
-			
 
-					
-					
-					<div class="text-center p-t-46 p-b-20">
-						<span class="txt2">
-							
-						</span>
-					</div>
-					<!--
-					<div class="login100-form-social flex-c-m">
-						<a href="#" class="login100-form-social-item flex-c-m bg1 m-r-5">
-							<i class="fa fa-facebook-f" aria-hidden="true"></i>
-						</a>
-
-						<a href="#" class="login100-form-social-item flex-c-m bg2 m-r-5">
-							<i class="fa fa-twitter" aria-hidden="true"></i>
+					<div class="form-submit">
+						<a href="{% url 'input' %}" class="login100-form-btn">
+							<span class="btn-text">Analyze Another Image</span>
+							<i class="fa fa-refresh btn-icon" aria-hidden="true"></i>
 						</a>
 					</div>
-					-->
-				</form>
-python manah
-				<div class="login100-more" style="background-image: url({% static 'images/3.jpg' %});">
 				</div>
 			</div>
 		</div>
 	</div>
-	
-	
-
-	
 	
 <!--===============================================================================================-->
 	<script src="{% static 'vendor/jquery/jquery-3.2.1.min.js' %}"></script>

@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Register - Brain Stroke Prediction System</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--===============================================================================================-->	
+	<link rel="icon" type="image/png" href="{% static 'mages/icons/favicon.ico' %}"/>
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{% static 'fonts/font-awesome-4.7.0/css/font-awesome.min.css' %}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{% static 'fonts/Linearicons-Free-v1.0.0/icon-font.min.css' %}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{% static 'vendor/animate/animate.css' %}">
+<!--===============================================================================================-->	
+	<link rel="stylesheet" type="text/css" href="{% static 'vendor/css-hamburgers/hamburgers.min.css' %}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{% static 'vendor/animsition/css/animsition.min.css' %}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{% static 'vendor/select2/select2.min.css' %}">
+<!--===============================================================================================-->	
+	<link rel="stylesheet" type="text/css" href="{% static 'vendor/daterangepicker/daterangepicker.css' %}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{% static 'css/util.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}">
+<!--===============================================================================================-->
+</head>
+<body>
+	
+	<div class="limiter">
+		<div class="container-login100">
+			<div class="wrap-login100 centered-login">
+				<form action="{% url 'register' %}" method="post" class="login100-form validate-form" role="form" aria-labelledby="register-title">
+					{% csrf_token %}
+					<div class="login-header">
+						<div class="project-branding">
+							<div class="brain-logo">
+								<svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M50 10C30 10 15 25 15 45C15 55 20 64 28 70C25 75 25 82 30 85C35 88 42 85 45 80C48 82 52 82 55 80C58 85 65 88 70 85C75 82 75 75 72 70C80 64 85 55 85 45C85 25 70 10 50 10Z" fill="#667eea"/>
+									<path d="M35 35C35 32 37 30 40 30C43 30 45 32 45 35C45 38 43 40 40 40C37 40 35 38 35 35Z" fill="white"/>
+									<path d="M55 35C55 32 57 30 60 30C63 30 65 32 65 35C65 38 63 40 60 40C57 40 55 38 55 35Z" fill="white"/>
+									<path d="M42 50C42 48 44 46 47 46C50 46 52 48 52 50C52 52 50 54 47 54C44 54 42 52 42 50Z" fill="white"/>
+									<path d="M48 60C48 58 50 56 53 56C56 56 58 58 58 60C58 62 56 64 53 64C50 64 48 62 48 60Z" fill="white"/>
+									<circle cx="25" cy="50" r="3" fill="#764ba2"/>
+									<circle cx="75" cy="50" r="3" fill="#764ba2"/>
+									<circle cx="35" cy="65" r="2" fill="#764ba2"/>
+									<circle cx="65" cy="65" r="2" fill="#764ba2"/>
+								</svg>
+							</div>
+							<h1 id="register-title" class="login100-form-title">
+								Join Brain Stroke Prediction
+							</h1>
+						</div>
+						{% if error %}
+						<div class="error-message">
+							<i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+							{{ error }}
+						</div>
+						{% endif %}
+						{% if success %}
+						<div class="success-message">
+							<i class="fa fa-check-circle" aria-hidden="true"></i>
+							{{ success }}
+						</div>
+						{% endif %}
+					</div>
+					
+					<div class="form-group">
+						<label for="full_name" style="display: block; margin-bottom: 8px; font-family: Poppins-Medium; font-size: 14px; color: #667eea;">
+							Full Name
+						</label>
+						<input type="text" name="full_name" id="full_name" required style="
+							width: 100%;
+							height: 50px;
+							padding: 12px 16px;
+							border: 2px solid #667eea;
+							border-radius: 12px;
+							background: white;
+							color: #333;
+							font-family: Poppins-Regular;
+							font-size: 14px;
+							outline: none;
+						" placeholder="Enter your full name">
+					</div>
+					
+					<div class="form-group">
+						<label for="email" style="display: block; margin-bottom: 8px; font-family: Poppins-Medium; font-size: 14px; color: #667eea;">
+							Email Address
+						</label>
+						<input type="email" name="email" id="email" autocomplete="email" required style="
+							width: 100%;
+							height: 50px;
+							padding: 12px 16px;
+							border: 2px solid #667eea;
+							border-radius: 12px;
+							background: white;
+							color: #333;
+							font-family: Poppins-Regular;
+							font-size: 14px;
+							outline: none;
+						" placeholder="Enter your email address">
+					</div>
+					
+					<div class="form-group">
+						<label for="password" style="display: block; margin-bottom: 8px; font-family: Poppins-Medium; font-size: 14px; color: #667eea;">
+							Password
+						</label>
+						<input type="password" name="password" id="password" autocomplete="new-password" required style="
+							width: 100%;
+							height: 50px;
+							padding: 12px 16px;
+							border: 2px solid #667eea;
+							border-radius: 12px;
+							background: white;
+							color: #333;
+							font-family: Poppins-Regular;
+							font-size: 14px;
+							outline: none;
+						" placeholder="Create a password">
+					</div>
+
+					<div class="form-group">
+						<label for="confirm_password" style="display: block; margin-bottom: 8px; font-family: Poppins-Medium; font-size: 14px; color: #667eea;">
+							Confirm Password
+						</label>
+						<input type="password" name="confirm_password" id="confirm_password" autocomplete="new-password" required style="
+							width: 100%;
+							height: 50px;
+							padding: 12px 16px;
+							border: 2px solid #667eea;
+							border-radius: 12px;
+							background: white;
+							color: #333;
+							font-family: Poppins-Regular;
+							font-size: 14px;
+							outline: none;
+						" placeholder="Confirm your password">
+					</div>
+
+					<div class="form-submit">
+						<button type="submit" class="login100-form-btn">
+							<span class="btn-text">Create Account</span>
+							<i class="fa fa-user-plus btn-icon" aria-hidden="true"></i>
+						</button>
+					</div>
+					
+					<div class="divider">
+						<span class="divider-text">already have an account?</span>
+					</div>
+
+					<div class="form-submit">
+						<a href="{% url 'home' %}" class="login100-form-btn secondary-btn">
+							<span class="btn-text">Sign In Instead</span>
+							<i class="fa fa-sign-in btn-icon" aria-hidden="true"></i>
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/jquery/jquery-3.2.1.min.js' %}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/animsition/js/animsition.min.js' %}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/bootstrap/js/popper.js' %}"></script>
+	<script src="{% static 'vendor/bootstrap/js/bootstrap.min.js' %}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/select2/select2.min.js' %}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/daterangepicker/moment.min.js' %}"></script>
+	<script src="{% static 'vendor/daterangepicker/daterangepicker.js' %}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'vendor/countdowntime/countdowntime.js' %}"></script>
+<!--===============================================================================================-->
+	<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>
