@@ -1,0 +1,3 @@
+conda activate project
+cd C:\Users\hajee\Documents\project\CODE\front end
+python manage.py runserver
